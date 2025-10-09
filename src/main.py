@@ -1,20 +1,11 @@
-from src.power import power_function
-from src.constants import SAMPLE_CONSTANT
 
+from src.tokenizer import Tokenizer
+from src.parser import parse_expr
 
-def main() -> None:
-    """
-    Обязательнная составляющая программ, которые сдаются. Является точкой входа в приложение
-    :return: Данная функция ничего не возвращает
-    """
-
-    target, degree = map(int, input("Введите два числа разделенные пробелом: ").split(" "))
-
-    result = power_function(target=target, power=degree)
-
-    print(result)
-
-    print(SAMPLE_CONSTANT)
-
-if __name__ == "__main__":
-    main()
+text = "-2*4+(-5)"
+tokenizer = Tokenizer()
+tokens = tokenizer.tokenize(text)
+tokens = tokenizer.tokenize(text)
+print(tokens)
+result, _ = parse_expr(tokens)
+print(result)
