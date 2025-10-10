@@ -1,8 +1,17 @@
+from src.constants import ERROR_MESSAGES
+
 class CalcError(Exception):
     pass
+
 def parse_factor(tokens: list, i: int) -> tuple[float, int]:
     """
     factor := ['+'|'-'] (NUMBER | '(' expr ')')
+
+    Аргументы:
+        tokens (list): Список токенов
+        i(int): Текущий индекс в списке токенов
+    Возвращает:
+        tuple[float, int]: Значение фактора и индекс следующего токена
     """
     sign = 1.0
     if tokens[i].type in ('PLUS', 'MINUS'):
@@ -13,17 +22,25 @@ def parse_factor(tokens: list, i: int) -> tuple[float, int]:
         value = float(tokens[i].value)
         return sign * value, i + 1
     elif tokens[i].type == "LPAREN":
-        i += 1  # Пропускаем '('
-        value, i = parse_expr(tokens, i)  # Рекурсивно парсим выражение внутри скобок
-        if i >= len(tokens) or tokens[i].type != "RPAREN":
-            raise CalcError("Ожидалась закрывающая скобка ')'")
-        return sign * value, i + 1  # Пропускаем ')'
+        i += 1  #пропускаем (
+        value, i = parse_expr(tokens, i)  #парсим выражение внутри скобок
+        if i >= len(tokens) or tokens[i].type != "RPAREN": #не нашли правую скобку
+            raise CalcError(ERROR_MESSAGES['expected_rparen'])
+        return sign * value, i + 1  #Пропускаем )
     else:
-        raise CalcError("Ожидалось число или открывающая скобка '('")
+        raise CalcError(ERROR_MESSAGES['expected_lparen'])
 
 def parse_term(tokens: list, i: int) -> tuple[float, int]:
     """
     term := factor (('*'|'/') factor)*
+
+    Штука которая управляет приоритетами операций * /
+    
+    Аргументы:
+        tokens (list): Список токенов
+        i(int): Текущий индекс в списке токенов
+    Возвращает:
+        tuple[float, int]: Значение знака и индекс следующего токена
     """
     v, i = parse_factor(tokens, i)
     while i < len(tokens) and tokens[i].type in ('MULTIPLY', 'DIVIDE'):
@@ -32,15 +49,23 @@ def parse_term(tokens: list, i: int) -> tuple[float, int]:
         rhs, i = parse_factor(tokens, i)
         if op == 'DIVIDE':
             if rhs == 0:
-                raise CalcError("Деление на ноль")
+                raise CalcError(ERROR_MESSAGES['division_by_zero'])
             v /= rhs
         else:
             v *= rhs
     return v, i
 
-def parse_expr(tokens: list, i: int = 0) -> tuple[float, int]:
+def parse_expr(tokens: list, i: int = 0) -> tuple[float, int]: 
     """
     expr := term (('+'|'-') term)*
+
+    Штука которая управляет приоритетами операций + -
+
+    Аргументы:
+        tokens (list): Список токенов
+        i(int, optional): Начальный индекс(дефолтно 0)
+    Возвращает:
+        tuple[float, int]: значение выражения и индекс следующего токена
     """
     v, i = parse_term(tokens, i)
     while i < len(tokens) and tokens[i].type in ('PLUS', 'MINUS'):
