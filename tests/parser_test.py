@@ -34,13 +34,13 @@ def test_parse_factor_parentheses():
 def test_parse_factor_missing_rparen():
     """Тест ошибки при отсутствии правой скобки"""
     tokens = [Token('LPAREN', '('), Token('NUMBER', '2')]
-    with pytest.raises(CalcError, match='expected_rparen'):
+    with pytest.raises(CalcError, match='Ошибка: ожидалась закрывающая скобка "\\)".'):
         parse_factor(tokens, 0)
 
 def test_parse_factor_invalid_token():
     """Тест ошибки при неверном токене"""
     tokens = [Token('PLUS', '+')]
-    with pytest.raises(CalcError, match='expected_lparen'):
+    with pytest.raises(CalcError, match='Ошибка: ожидалось число.'):
         parse_factor(tokens, 0)
 
 def test_parse_term_multiply():
@@ -60,7 +60,7 @@ def test_parse_term_divide():
 def test_parse_term_divide_by_zero():
     """Тест ошибки деления на ноль"""
     tokens = [Token('NUMBER', '4'), Token('DIVIDE', '/'), Token('NUMBER', '0')]
-    with pytest.raises(CalcError, match='division_by_zero'):
+    with pytest.raises(CalcError, match='Ошибка: деление на ноль.'):
         parse_term(tokens, 0)
 
 def test_parse_expr_simple():

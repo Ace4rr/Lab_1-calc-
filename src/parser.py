@@ -14,6 +14,14 @@ def parse_factor(tokens: list, i: int) -> tuple[float, int]:
         tuple[float, int]: Значение фактора и индекс следующего токена
     """
     sign = 1.0
+    
+    if i < len(tokens) and tokens[i].type in ('PLUS', 'MINUS'):
+        sign = 1.0 if tokens[i].type == 'PLUS' else -1.0
+        i += 1
+
+    if i >= len(tokens):
+        raise CalcError(ERROR_MESSAGES['expected_number'])
+    
     if tokens[i].type in ('PLUS', 'MINUS'):
         sign = 1.0 if tokens[i].type == 'PLUS' else -1.0
         i += 1
@@ -21,6 +29,7 @@ def parse_factor(tokens: list, i: int) -> tuple[float, int]:
     if tokens[i].type == "NUMBER":
         value = float(tokens[i].value)
         return sign * value, i + 1
+    
     elif tokens[i].type == "LPAREN":
         i += 1  #пропускаем (
         value, i = parse_expr(tokens, i)  #парсим выражение внутри скобок

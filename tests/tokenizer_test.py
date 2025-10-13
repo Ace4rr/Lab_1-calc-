@@ -41,5 +41,5 @@ def test_identifier(tokenizer):
 
 def test_invalid_op(tokenizer):
     """Тест на неизвестный оператор"""
-    with pytest.raises(CalcError, match='invalid_token'):
+    with pytest.raises(CalcError, match='Ошибка: недопустимый символ в выражении.'):
         tokenizer.tokenize('2^3')

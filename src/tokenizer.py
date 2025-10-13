@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from typing import List, Tuple 
 from src.constants import TOKEN_SPEC
 from src.constants import ERROR_MESSAGES
+from src.parser import CalcError
 
 @dataclass #штука которая добавляет полезные методы для класса Токен
 class Token:
