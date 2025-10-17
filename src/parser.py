@@ -15,8 +15,9 @@ def parse_factor(tokens: list, i: int) -> tuple[float, int]:
     """
     sign = 1.0
     
-    if i < len(tokens) and tokens[i].type in ('PLUS', 'MINUS'):
-        sign = 1.0 if tokens[i].type == 'PLUS' else -1.0
+    while i < len(tokens) and tokens[i].type in ('PLUS', 'MINUS'):
+        if tokens[i].type == 'MINUS':
+            sign *= -1.0
         i += 1
 
     if i >= len(tokens):

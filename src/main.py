@@ -21,6 +21,9 @@ def main() -> None:
         result: float
         result, index = parse_expr(tokens)
         
+        if index < len(tokens):
+            raise CalcError(f"Неожиданный токен: {tokens[index]}")
+
         print(result)
 
     except CalcError as e:
